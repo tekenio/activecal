@@ -4,3 +4,5 @@
 screenshots/_*.png
 # raw source screenshots (resized versions are committed instead)
 screenshots/neu/
+# Platzhalter-Rahmen aus der Bauphase: nie ausliefern (Gerätebilder entstehen mit Apples Rahmen in tools/shots.py)
+/frames/

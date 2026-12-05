@@ -6,142 +6,128 @@
   <title>Privacy Policy — Streak</title>
   <meta name="description" content="Privacy policy for Streak. All workout data stays on your device and in your private iCloud. No accounts, no tracking, no third-party SDKs. Optional usage statistics, without name or workout data, on our own Swiss server." />
   <!-- Canonical URL for SEO -->
+  <meta name="theme-color" content="#070B1D" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icon-64.png" />
   <link rel="canonical" href="https://streak.tekneio.com/privacy.html" />
   <style>
-    :root {
-      --accent: #3478f6;
-      --bg: #ffffff;
-      --text: #1c1c1e;
-      --secondary: #6e6e73;
-      --border: #e5e5ea;
-      --card: #f2f2f7;
+    /* Gestaltung wie streak.tekneio.com (Dezember 2026). Instrument Sans: SIL Open Font License 1.1, fonts/instrument-sans-OFL.txt */
+    @font-face {
+      font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
+      src: url("fonts/instrument-sans-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #000000;
-        --text: #f5f5f7;
-        --secondary: #98989d;
-        --border: #2c2c2e;
-        --card: #1c1c1e;
-      }
+    @font-face {
+      font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap;
+      src: url("fonts/instrument-sans-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+        U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    :root {
+      color-scheme: dark;
+      --accent: #E2C24A;
+      --bg: #070B1D;
+      --text: #EEF1FA;
+      --secondary: #98A2C3;
+      --border: rgba(86, 98, 154, 0.45);
+      --card: #0E1533;
+      --ruhe: #56629A;
+      --display: "Instrument Sans", "SF Pro Display", system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      font-size: 16px;
+      line-height: 1.65;
+      font-size: 16.5px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 88px; }
     .lang-switch {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 40px;
+      display: inline-flex; gap: 2px; margin-bottom: 48px; padding: 3px;
+      border: 1.5px solid var(--border); border-radius: 999px;
     }
     .lang-switch a {
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      border: 1.5px solid var(--border);
-      color: var(--secondary);
-      transition: all 0.15s;
+      padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; color: var(--secondary); cursor: pointer;
     }
-    .lang-switch a.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .lang-switch a:hover { color: var(--text); text-decoration: none; }
+    .lang-switch a.active { background: var(--text); color: var(--bg); }
     .section { display: none; }
     .section.visible { display: block; }
-    .app-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 32px;
+    .app-header { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+    .app-icon { width: 56px; height: 56px; border-radius: 13px; flex-shrink: 0; }
+    .app-title h1 {
+      font-family: var(--display); font-stretch: 75%; font-weight: 700;
+      font-size: 44px; line-height: 0.95; letter-spacing: -0.01em;
     }
-    .app-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #3478f6, #5e9cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .app-icon svg { width: 32px; height: 32px; fill: white; }
-    .app-title h1 { font-size: 24px; font-weight: 700; }
-    .app-title p { font-size: 14px; color: var(--secondary); margin-top: 2px; }
+    .app-title p { font-size: 15px; color: var(--secondary); margin-top: 4px; }
     h2 {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 36px 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      font-family: var(--display); font-stretch: 75%; font-weight: 700;
+      font-size: 28px; line-height: 1.1; letter-spacing: -0.004em;
+      margin: 48px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin: 24px 0 8px;
-      color: var(--accent);
-    }
+    h3 { font-size: 17px; font-weight: 600; margin: 26px 0 8px; color: var(--accent); }
     p { margin-bottom: 12px; color: var(--text); }
-    ul { margin: 8px 0 12px 20px; }
-    li { margin-bottom: 4px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .meta {
-      font-size: 13px;
-      color: var(--secondary);
-      margin-bottom: 32px;
-    }
+    ul, ol { margin: 8px 0 12px 22px; }
+    li { margin-bottom: 5px; }
+    li::marker { color: var(--ruhe); }
+    a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    strong { font-weight: 600; }
+    .meta { font-size: 14px; color: var(--secondary); margin-bottom: 32px; }
     .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 16px 0;
-      font-size: 15px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; margin: 16px 0; font-size: 15.5px;
     }
     .card strong { display: block; margin-bottom: 4px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 14px;
-    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
     th {
-      text-align: left;
-      padding: 8px 12px;
-      background: var(--card);
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--secondary);
+      text-align: left; padding: 9px 12px; background: var(--card);
+      font-weight: 600; font-size: 13.5px; color: var(--secondary);
     }
-    td { padding: 8px 12px; border-top: 1px solid var(--border); }
+    td { padding: 9px 12px; border-top: 1px solid var(--border); vertical-align: top; }
     .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: white;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 10px;
-      margin-left: 6px;
-      vertical-align: middle;
+      display: inline-block; border: 1.5px solid var(--accent); color: var(--accent);
+      font-size: 12px; font-weight: 600; line-height: 1.3;
+      padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .contact-card {
+      background: var(--card); border: 1.5px solid var(--accent); border-radius: 16px;
+      padding: 20px 24px; margin: 24px 0;
+    }
+    .contact-card .email { font-size: 19px; font-weight: 600; }
+    details {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 2px 20px; margin: 10px 0;
+    }
+    details[open] { padding-bottom: 14px; }
+    summary {
+      padding: 15px 0; font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: '+'; font-size: 22px; font-weight: 400; line-height: 1; color: var(--accent);
+      width: 20px; flex-shrink: 0;
+    }
+    details[open] summary::before { content: '−'; }
+    details p, details ol, details ul { margin-bottom: 8px; }
+    code {
+      background: rgba(86, 98, 154, 0.28); padding: 1px 6px; border-radius: 5px;
+      font-size: 13.5px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
     }
     .footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--secondary);
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      font-size: 14px; color: var(--secondary);
+    }
+    @media (max-width: 480px) {
+      .container { padding: 28px 20px 72px; }
+      .app-title h1 { font-size: 38px; }
+      h2 { font-size: 25px; }
     }
   </style>
 </head>
@@ -150,17 +136,15 @@
 
   <!-- Language Switch -->
   <div class="lang-switch">
-    <a href="#" class="active" onclick="showLang('en', this); return false;">English</a>
-    <a href="#" onclick="showLang('de', this); return false;">Deutsch</a>
+    <a href="#en" data-lang="en" lang="en" class="active">English</a>
+    <a href="#de" data-lang="de" lang="de">Deutsch</a>
   </div>
 
   <!-- ===== ENGLISH ===== -->
   <div id="lang-en" class="section visible">
 
     <div class="app-header">
-      <div class="app-icon">
-        <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5zm7 4a3 3 0 100 6 3 3 0 000-6z"/></svg>
-      </div>
+      <img class="app-icon" src="icon-180.png" width="56" height="56" alt="">
       <div class="app-title">
         <h1>Streak</h1>
         <p>Privacy Policy</p>
@@ -329,9 +313,7 @@
   <div id="lang-de" class="section">
 
     <div class="app-header">
-      <div class="app-icon">
-        <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5zm7 4a3 3 0 100 6 3 3 0 000-6z"/></svg>
-      </div>
+      <img class="app-icon" src="icon-180.png" width="56" height="56" alt="">
       <div class="app-title">
         <h1>Streak</h1>
         <p>Datenschutzerkl&auml;rung</p>
@@ -498,12 +480,31 @@
 </div><!-- /container -->
 
 <script>
-  function showLang(lang, el) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
-    document.querySelectorAll('.lang-switch a').forEach(a => a.classList.remove('active'));
-    document.getElementById('lang-' + lang).classList.add('visible');
-    el.classList.add('active');
-  }
+  // Sprache: Anker (#de, #fr, #en) vor Browsersprache, sonst Englisch. Setzt auch <html lang>.
+  (function () {
+    var links = document.querySelectorAll('.lang-switch a[data-lang]');
+    function show(lang) {
+      var sec = document.getElementById('lang-' + lang);
+      if (!sec) return false;
+      document.querySelectorAll('.section').forEach(function (s) { s.classList.toggle('visible', s === sec); });
+      links.forEach(function (a) {
+        var on = a.getAttribute('data-lang') === lang;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      document.documentElement.lang = lang;
+      return true;
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        show(a.getAttribute('data-lang'));
+        history.replaceState(null, '', '#' + a.getAttribute('data-lang'));
+      });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+    show(location.hash.slice(1)) || show((navigator.language || 'en').slice(0, 2).toLowerCase()) || show('en');
+  })();
 </script>
 </body>
 </html>

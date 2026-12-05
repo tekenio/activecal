@@ -9,6 +9,11 @@ const { meta, alts = {}, texts } = JSON.parse(readFileSync('tools/en.json', 'utf
 let html = readFileSync('de/index.html', 'utf8');
 // Die englische Seite liegt eine Ebene höher als die Quelle: lokale Verweise ohne «../».
 html = html.replace(/\b(src|href|poster)="\.\.\//g, '$1="');
+// Dasselbe in srcset (mehrere Pfade je Attribut) und in CSS-Adressen url("../…").
+html = html.replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/\.\.\//g, '')}"`);
+html = html.replace(/url\((["']?)\.\.\//g, 'url($1');
+// Vorschaubild für Links je Sprache (Kopf und strukturierte Daten).
+html = html.replace(/screenshots\/og\/streak-de\.jpg/g, 'screenshots/og/streak-en.jpg');
 
 function closing(tag, from) {
   const re = new RegExp(`<(/?)${tag}\\b`, 'g');
@@ -43,7 +48,7 @@ for (const key of Object.keys(texts)) if (!used.has(key)) console.warn(`en.json:
 // 2. Bildschirmfotos mit Sprachfassung (data-shot) und ihr Alternativtext.
 html = html.replace(/<img\b[^>]*\bdata-shot="[^"]+"[^>]*>/g, img => {
   const en = img.match(/data-alt-en="([^"]*)"/)?.[1];
-  img = img.replace(/src="screenshots\/de\//, 'src="screenshots/en/');
+  img = img.replace(/screenshots\/de\//g, 'screenshots/en/');
   return en === undefined ? img : img.replace(/\balt="[^"]*"/, `alt="${en}"`);
 });
 
@@ -63,6 +68,8 @@ const metas = {
   'property="og:locale:alternate"': 'de_CH',
   'name="twitter:title"': meta.twitterTitle,
   'name="twitter:description"': meta.twitterDescription,
+  'property="og:image:alt"': meta.ogImageAlt,
+  'name="twitter:image:alt"': meta.ogImageAlt,
 };
 if (meta.keywords) metas['name="keywords"'] = meta.keywords;
 for (const [name, value] of Object.entries(metas)) sub(new RegExp(`(<meta ${name} content=")[^"]*"`), `$1${attr(value)}"`);
@@ -76,12 +83,12 @@ sub(/(<script type="application\/ld\+json">)([\s\S]*?"@type": "MobileApplication
 sub(/([ \t]*)\/\/ nur-de:start[\s\S]*?\/\/ nur-de:ende\n/, (_, e) => [
   `// The German version lives at de/. German browsers get a clearer way there.`,
   `if ((navigator.language || 'en').toLowerCase().startsWith('de')) {`,
-  `  const de = document.getElementById('lang-toggle');`,
-  `  de.textContent = 'Deutsche Version →';`,
-  `  de.style.background = 'rgba(255,255,255,0.24)';`,
+  `  document.getElementById('lang-toggle').style.background = 'rgba(255,255,255,0.24)';`,
   `}`,
 ].map(z => e + z).join('\n') + '\n');
-sub(/(<a id="lang-toggle" href=")(" hreflang=")en(" aria-label=")[^"]*("[^>]*>)[^<]*</, '$1de/$2de$3Auf Deutsch wechseln$4DE<');
+sub(/(<a id="lang-toggle" href=")(" hreflang=")en(" lang=")en("[^>]*>)[^<]*</, '$1de/$2de$3de$4Deutsch<');
+// Datenschutz und Support öffnen in der Sprache der Seite.
+sub(/(privacy|support)\.html#de"/g, '$1.html#en"');
 
 writeFileSync('index.html', html);
 
