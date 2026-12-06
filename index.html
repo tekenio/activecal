@@ -395,6 +395,16 @@ footer .marken { flex-basis: 100%; font-size: 13px; line-height: 1.5; color: var
   .band { gap: 3px; }
   .band i { width: 14px; height: 14px; }
 }
+
+/* Duo: zugeklappt, dann aufgeklappt (einmal beim Hineinscrollen). Nur Überblenden, Verschieben und gleichmässiges
+   Vergrössern ganzer Gerätebilder (Lizenz Apple Design Resources). */
+.duo-bild .zu { display: none; position: absolute; left: 0; top: 1.18%; width: 50.89%; pointer-events: none; }
+.duo.bereit .duo-bild .zu { display: block; }
+.duo.bereit .s-kal { opacity: 0; }
+.duo.bereit.oeffnen .zu { animation: duo-zu 1.9s cubic-bezier(.4,0,.2,1) both; }
+.duo.bereit.oeffnen .s-kal { transform-origin: 0 50%; animation: duo-auf 1.9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes duo-zu { 0%, 34% { opacity: 1; transform: none; } 56%, 100% { opacity: 0; transform: translateX(2%); } }
+@keyframes duo-auf { 0%, 36% { opacity: 0; transform: scale(.9); } 78%, 100% { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -579,14 +589,15 @@ footer .marken { flex-basis: 100%; font-size: 13px; line-height: 1.5; color: var
     <div class="duo">
       <fieldset class="seg">
         <legend class="vh" data-key="duo-legend">View on iPhone Duo</legend>
-        <input type="radio" name="duo" id="duo-stat" checked><label for="duo-stat" data-key="duo-stat">Statistics</label>
-        <input type="radio" name="duo" id="duo-kal"><label for="duo-kal" data-key="duo-kal">Calendar</label>
+        <input type="radio" name="duo" id="duo-stat"><label for="duo-stat" data-key="duo-stat">Statistics</label>
+        <input type="radio" name="duo" id="duo-kal" checked><label for="duo-kal" data-key="duo-kal">Calendar</label>
       </fieldset>
       <div class="duo-spur">
       <div class="duo-bild">
         <i class="rast" aria-hidden="true"></i><i class="rast rast-e" aria-hidden="true"></i>
-        <img class="dev dev--duo-open s-stat" src="screenshots/en/web/duo_stats-1200.webp" srcset="screenshots/en/web/duo_stats-800.webp 800w, screenshots/en/web/duo_stats-1200.webp 1200w, screenshots/en/web/duo_stats-1600.webp 1600w" sizes="(max-width: 900px) 640px, (max-width: 1000px) 96vw, 960px" width="3093" height="2247" loading="lazy" decoding="async" data-shot="duo_stats" alt="Streak on an unfolded iPhone Duo: statistics for 2026 in two columns, on the left 188 workouts, 175 active days, 3.7 workouts per week and the sports with heart rate, on the right the year as bars and the months as calendars" data-alt-en="Streak on an unfolded iPhone Duo: statistics for 2026 in two columns, on the left 188 workouts, 175 active days, 3.7 workouts per week and the sports with heart rate, on the right the year as bars and the months as calendars">
-        <img class="dev dev--duo-open s-kal" src="screenshots/en/web/duo_calendar-1200.webp" srcset="screenshots/en/web/duo_calendar-800.webp 800w, screenshots/en/web/duo_calendar-1200.webp 1200w, screenshots/en/web/duo_calendar-1600.webp 1600w" sizes="(max-width: 900px) 640px, (max-width: 1000px) 96vw, 960px" width="3093" height="2247" loading="lazy" decoding="async" data-shot="duo_calendar" alt="Streak on an unfolded iPhone Duo: the calendar in two columns, on the left the week with the weekly ring at 4 of 7 and 15 weeks in a row, values from Apple Health and two workouts today, on the right December with the monthly totals of 13 workouts, 11 active days and 10 hours, and the weekly goal over the last 10 weeks" data-alt-en="Streak on an unfolded iPhone Duo: the calendar in two columns, on the left the week with the weekly ring at 4 of 7 and 15 weeks in a row, values from Apple Health and two workouts today, on the right December with the monthly totals of 13 workouts, 11 active days and 10 hours, and the weekly goal over the last 10 weeks">
+        <img class="dev zu" src="screenshots/en/web/duo_closed-800.webp" srcset="screenshots/en/web/duo_closed-400.webp 400w, screenshots/en/web/duo_closed-800.webp 800w" sizes="(max-width: 900px) 326px, 490px" width="1574" height="2194" alt="" aria-hidden="true" decoding="async" data-shot="duo_closed">
+        <img class="dev dev--duo-open s-stat" src="screenshots/en/web/duo_stats-1200.webp" srcset="screenshots/en/web/duo_stats-800.webp 800w, screenshots/en/web/duo_stats-1200.webp 1200w, screenshots/en/web/duo_stats-1600.webp 1600w" sizes="(max-width: 900px) 640px, (max-width: 1000px) 96vw, 960px" width="3093" height="2247" loading="lazy" decoding="async" data-shot="duo_stats" alt="Streak on an unfolded iPhone Duo: statistics for 2026 in two columns, on the left 196 workouts, 182 active days, 3.9 workouts per week and the sports with heart rate, on the right the streaks of the year as bands with the longest streak of 14 weeks, and the months as calendars below" data-alt-en="Streak on an unfolded iPhone Duo: statistics for 2026 in two columns, on the left 196 workouts, 182 active days, 3.9 workouts per week and the sports with heart rate, on the right the streaks of the year as bands with the longest streak of 14 weeks, and the months as calendars below">
+        <img class="dev dev--duo-open s-kal" src="screenshots/en/web/duo_calendar-1200.webp" srcset="screenshots/en/web/duo_calendar-800.webp 800w, screenshots/en/web/duo_calendar-1200.webp 1200w, screenshots/en/web/duo_calendar-1600.webp 1600w" sizes="(max-width: 900px) 640px, (max-width: 1000px) 96vw, 960px" width="3093" height="2247" loading="lazy" decoding="async" data-shot="duo_calendar" alt="Streak on an unfolded iPhone Duo: the calendar in two columns, on the left the week with the weekly ring at 4 of 7 and 14 weeks in a row, values from Apple Health and two workouts today, on the right December with the monthly totals of 14 workouts, 12 active days and 11 hours, and the weekly goal over the last 10 weeks" data-alt-en="Streak on an unfolded iPhone Duo: the calendar in two columns, on the left the week with the weekly ring at 4 of 7 and 14 weeks in a row, values from Apple Health and two workouts today, on the right December with the monthly totals of 14 workouts, 12 active days and 11 hours, and the weekly goal over the last 10 weeks">
       </div>
       </div>
     </div>
@@ -698,6 +709,26 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('lang-toggle').style.background = 'rgba(255,255,255,0.24)';
   }
 });
+</script>
+<script>
+// Duo: zugeklappt zeigen und beim Hineinscrollen einmal aufklappen; ohne Skript oder mit reduzierter Bewegung gleich offen.
+(function () {
+  var duo = document.querySelector('.duo'), kal = document.getElementById('duo-kal');
+  if (!duo || !kal || !kal.checked) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  duo.classList.add('bereit');
+  var bild = duo.querySelector('.duo-bild');
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    duo.classList.add('oeffnen');
+    setTimeout(function () { duo.classList.remove('bereit', 'oeffnen'); }, 2100);
+  }, { threshold: 0.6 });
+  io.observe(bild);
+  duo.querySelectorAll('.seg input').forEach(function (i) {
+    i.addEventListener('change', function () { io.disconnect(); duo.classList.remove('bereit', 'oeffnen'); });
+  });
+})();
 </script>
 </body>
 </html>
